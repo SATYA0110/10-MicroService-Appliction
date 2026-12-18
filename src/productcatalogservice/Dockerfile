@@ -18,9 +18,9 @@ RUN apk add build-base
 
 WORKDIR /src
 # restore dependencies
-COPY go.mod go.sum ./
+COPY src/productcatalogservice/go.mod src/productcatalogservice/go.sum ./
 RUN go mod download
-COPY . .
+COPY src/productcatalogservice/ .
 
 # Skaffold passes in debug-oriented compiler flags
 ARG SKAFFOLD_GO_GCFLAGS
