@@ -25,7 +25,7 @@ RUN apk add --update --no-cache \
 
 WORKDIR /usr/src/app
 
-COPY package*.json ./
+COPY COPY src/paymentservice/package*.json ./
 
 RUN npm install --only=production
 
@@ -35,7 +35,7 @@ WORKDIR /usr/src/app
 
 COPY --from=builder /usr/src/app/node_modules ./node_modules
 
-COPY . .
+COPY src/paymentservice/ .
 
 EXPOSE 50051
 
